@@ -121,6 +121,14 @@ class Coupon:
         item_family_ids: NotRequired[List[Dict[Any, Any]]]
         item_price_periods: NotRequired[List[Dict[Any, Any]]]
 
+    class AccountingDetail(TypedDict):
+        sku: NotRequired[str]
+        accounting_code: NotRequired[str]
+        accounting_category1: NotRequired[str]
+        accounting_category2: NotRequired[str]
+        accounting_category3: NotRequired[str]
+        accounting_category4: NotRequired[str]
+
     class CouponConstraint(TypedDict):
         entity_type: Required["Coupon.CouponConstraintEntityType"]
         type: Required["Coupon.CouponConstraintType"]
@@ -137,6 +145,14 @@ class Coupon:
         currencies: NotRequired[List[Dict[Any, Any]]]
         item_price_periods: NotRequired[List[Dict[Any, Any]]]
 
+    class CreateForItemsAccountingDetailParams(TypedDict):
+        sku: NotRequired[str]
+        accounting_code: NotRequired[str]
+        accounting_category1: NotRequired[str]
+        accounting_category2: NotRequired[str]
+        accounting_category3: NotRequired[str]
+        accounting_category4: NotRequired[str]
+
     class CreateForItemsCouponConstraintParams(TypedDict):
         entity_type: Required["Coupon.CouponConstraintEntityType"]
         type: Required["Coupon.CouponConstraintType"]
@@ -152,6 +168,14 @@ class Coupon:
         item_family_ids: NotRequired[List[Dict[Any, Any]]]
         currencies: NotRequired[List[Dict[Any, Any]]]
         item_price_periods: NotRequired[List[Dict[Any, Any]]]
+
+    class UpdateForItemsAccountingDetailParams(TypedDict):
+        sku: NotRequired[str]
+        accounting_code: NotRequired[str]
+        accounting_category1: NotRequired[str]
+        accounting_category2: NotRequired[str]
+        accounting_category3: NotRequired[str]
+        accounting_category4: NotRequired[str]
 
     class UpdateForItemsCouponConstraintParams(TypedDict):
         entity_type: Required["Coupon.CouponConstraintEntityType"]
@@ -207,6 +231,7 @@ class Coupon:
         item_constraint_criteria: NotRequired[
             List["Coupon.CreateForItemsItemConstraintCriteriaParams"]
         ]
+        accounting_detail: NotRequired["Coupon.CreateForItemsAccountingDetailParams"]
         status: NotRequired["Coupon.Status"]
         coupon_constraints: NotRequired[
             List["Coupon.CreateForItemsCouponConstraintParams"]
@@ -235,6 +260,7 @@ class Coupon:
         item_constraint_criteria: NotRequired[
             List["Coupon.UpdateForItemsItemConstraintCriteriaParams"]
         ]
+        accounting_detail: NotRequired["Coupon.UpdateForItemsAccountingDetailParams"]
         coupon_constraints: NotRequired[
             List["Coupon.UpdateForItemsCouponConstraintParams"]
         ]

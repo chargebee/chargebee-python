@@ -1,6 +1,14 @@
 from enum import Enum
 
 
+class AccessMode(Enum):
+    READ_WRITE = "read_write"
+    READ_ONLY = "read_only"
+
+    def __str__(self):
+        return self.value
+
+
 class AccountHolderType(Enum):
     INDIVIDUAL = "individual"
     COMPANY = "company"
@@ -39,6 +47,14 @@ class Action(Enum):
 class AlarmStatus(Enum):
     WITHIN_LIMIT = "within_limit"
     IN_ALARM = "in_alarm"
+
+    def __str__(self):
+        return self.value
+
+
+class AllowedOperator(Enum):
+    IS = "is"
+    IN = "in"
 
     def __str__(self):
         return self.value
@@ -412,6 +428,7 @@ class EnabledEvents(Enum):
     PAYMENT_SUCCEEDED = "payment_succeeded"
     PAYMENT_FAILED = "payment_failed"
     DUNNING_UPDATED = "dunning_updated"
+    RETRY_SEGMENT_ASSIGNED = "retry_segment_assigned"
     PAYMENT_REFUNDED = "payment_refunded"
     REFUND_FAILED = "refund_failed"
     PAYMENT_INITIATED = "payment_initiated"
@@ -830,6 +847,7 @@ class EventType(Enum):
     PAYMENT_SUCCEEDED = "payment_succeeded"
     PAYMENT_FAILED = "payment_failed"
     DUNNING_UPDATED = "dunning_updated"
+    RETRY_SEGMENT_ASSIGNED = "retry_segment_assigned"
     PAYMENT_REFUNDED = "payment_refunded"
     REFUND_FAILED = "refund_failed"
     PAYMENT_INITIATED = "payment_initiated"
@@ -1247,6 +1265,13 @@ class OnEvent(Enum):
         return self.value
 
 
+class Operand(Enum):
+    REQUEST_SOURCE = "request_source"
+
+    def __str__(self):
+        return self.value
+
+
 class Operation(Enum):
     CREATE = "create"
     UPDATE = "update"
@@ -1462,6 +1487,17 @@ class PeriodUnit(Enum):
         return self.value
 
 
+class PreferenceGroup(Enum):
+    UNBILLED_CHARGES = "unbilled_charges"
+    UPDATE_SUBSCRIPTIONS = "update_subscriptions"
+    BACKDATING_SUBSCRIPTIONS_AND_INVOICES = "backdating_subscriptions_and_invoices"
+    SUBSCRIPTION_REACTIVATION = "subscription_reactivation"
+    TRIAL_END_ACTIONS = "trial_end_actions"
+
+    def __str__(self):
+        return self.value
+
+
 class PriceType(Enum):
     TAX_EXCLUSIVE = "tax_exclusive"
     TAX_INCLUSIVE = "tax_inclusive"
@@ -1556,6 +1592,16 @@ class RetryEngine(Enum):
     CHARGEBEE = "chargebee"
     FLEXPAY = "flexpay"
     SUCCESSPLUS = "successplus"
+
+    def __str__(self):
+        return self.value
+
+
+class RetryType(Enum):
+    AUTO_COLLECT = "auto_collect"
+    OFFLINE = "offline"
+    DIRECT_DEBIT = "direct_debit"
+    REAL_TIME_PAYMENTS = "real_time_payments"
 
     def __str__(self):
         return self.value
@@ -1761,6 +1807,12 @@ class Type(Enum):
     P24 = "p24"
     AFFIRM_PAY = "affirm_pay"
     RAKUTEN_PAY = "rakuten_pay"
+    BOOLEAN = "boolean"
+    STRING = "string"
+    NUMERIC = "numeric"
+    TIMESTAMP = "timestamp"
+    DATE = "date"
+    LIST = "list"
     FREE_TRIAL = "free_trial"
     PAY_UP_FRONT = "pay_up_front"
     PAY_AS_YOU_GO = "pay_as_you_go"

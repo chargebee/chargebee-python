@@ -10,4 +10,3 @@ class ExecutionResponse(Model):
     created_at: int = None
     result: Dict[Any, Any] = None
     error_detail: Dict[Any, Any] = None
-    revision_version: int = None

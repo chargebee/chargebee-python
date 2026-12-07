@@ -119,6 +119,7 @@ class Transaction:
 
     class NetworkTransactionDetail(TypedDict):
         network_transaction_id: NotRequired[str]
+        mastercard_transaction_link_id: NotRequired[str]
         original_network_transaction_id: NotRequired[str]
 
     class CreateAuthorizationParams(TypedDict):

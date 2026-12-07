@@ -102,9 +102,9 @@ class PricingPageSession:
             "PricingPageSession.CreateForNewSubscriptionSubscriptionParams"
         ]
         business_entity_id: NotRequired[str]
-        brand_id: NotRequired[str]
         auto_select_local_currency: NotRequired[bool]
         custom: NotRequired[Dict[Any, Any]]
+        locale: NotRequired[str]
         customer: NotRequired[
             "PricingPageSession.CreateForNewSubscriptionCustomerParams"
         ]
@@ -130,6 +130,7 @@ class PricingPageSession:
             "PricingPageSession.CreateForExistingSubscriptionSubscriptionParams"
         ]
         custom: NotRequired[Dict[Any, Any]]
+        locale: NotRequired[str]
         discounts: NotRequired[
             List["PricingPageSession.CreateForExistingSubscriptionDiscountParams"]
         ]

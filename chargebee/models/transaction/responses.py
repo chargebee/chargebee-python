@@ -78,6 +78,7 @@ class GatewayErrorDetailResponse(Model):
 class NetworkTransactionDetailResponse(Model):
     raw_data: Dict[Any, Any] = None
     network_transaction_id: str = None
+    mastercard_transaction_link_id: str = None
     original_network_transaction_id: str = None
 
 

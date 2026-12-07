@@ -23,6 +23,7 @@ class ItemsToAddResponse(Model):
     charge_once: bool = None
     charge_on_option: str = None
     description: str = None
+    proration_type: str = None
     charge_on_event: str = None
 
 
@@ -45,6 +46,7 @@ class ItemsToUpdateResponse(Model):
     charge_once: bool = None
     charge_on_option: str = None
     description: str = None
+    proration_type: str = None
     charge_on_event: str = None
 
 
@@ -60,6 +62,7 @@ class DiscountsToAddResponse(Model):
     raw_data: Dict[Any, Any] = None
     id: str = None
     invoice_name: str = None
+    description: str = None
     type: str = None
     percentage: float = None
     amount: int = None
