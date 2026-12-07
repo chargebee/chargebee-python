@@ -9,14 +9,24 @@ class RetrySegmentResponse(Model):
     raw_data: Dict[Any, Any] = None
     id: str = None
     name: str = None
-    invoice_id: str = None
+    retry_type: str = None
     enabled: bool = None
     priority: int = None
-    condition_logic: str = None
-    criteria: List[Dict[Any, Any]] = None
+    criteria: Dict[Any, Any] = None
     retry_settings: Dict[Any, Any] = None
 
 
 @dataclass
 class RetrieveResponse(Response):
     retry_segment: RetrySegmentResponse
+
+
+@dataclass
+class ListRetrySegmentResponse:
+    retry_segment: RetrySegmentResponse
+
+
+@dataclass
+class ListResponse(Response):
+    list: List[ListRetrySegmentResponse]
+    next_offset: str = None

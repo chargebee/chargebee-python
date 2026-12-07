@@ -53,6 +53,7 @@ class Ramp:
         charge_once: NotRequired[bool]
         charge_on_option: NotRequired[enums.ChargeOnOption]
         description: NotRequired[str]
+        proration_type: NotRequired[enums.ProrationType]
         charge_on_event: NotRequired[enums.ChargeOnEvent]
 
     class ItemsToUpdate(TypedDict):
@@ -72,6 +73,7 @@ class Ramp:
         charge_once: NotRequired[bool]
         charge_on_option: NotRequired[enums.ChargeOnOption]
         description: NotRequired[str]
+        proration_type: NotRequired[enums.ProrationType]
         charge_on_event: NotRequired[enums.ChargeOnEvent]
 
     class CouponsToAdd(TypedDict):
@@ -81,6 +83,7 @@ class Ramp:
     class DiscountsToAdd(TypedDict):
         id: Required[str]
         invoice_name: NotRequired[str]
+        description: NotRequired[str]
         type: Required["Ramp.DiscountsToAddType"]
         percentage: NotRequired[float]
         amount: NotRequired[int]
@@ -132,6 +135,7 @@ class Ramp:
         charge_once: NotRequired[bool]
         charge_on_option: NotRequired[enums.ChargeOnOption]
         description: NotRequired[str]
+        proration_type: NotRequired[enums.ProrationType]
 
     class CreateForSubscriptionItemsToUpdateParams(TypedDict):
         item_price_id: Required[str]
@@ -145,6 +149,7 @@ class Ramp:
         charge_once: NotRequired[bool]
         charge_on_option: NotRequired[enums.ChargeOnOption]
         description: NotRequired[str]
+        proration_type: NotRequired[enums.ProrationType]
 
     class CreateForSubscriptionItemTierParams(TypedDict):
         item_price_id: NotRequired[str]
@@ -171,6 +176,7 @@ class Ramp:
         period_unit: NotRequired[enums.PeriodUnit]
         included_in_mrr: NotRequired[bool]
         item_price_id: NotRequired[str]
+        description: NotRequired[str]
 
     class CreateForSubscriptionContractTermParams(TypedDict):
         action_at_term_end: NotRequired["Ramp.ContractTermActionAtTermEnd"]
@@ -192,6 +198,7 @@ class Ramp:
         charge_once: NotRequired[bool]
         charge_on_option: NotRequired[enums.ChargeOnOption]
         description: NotRequired[str]
+        proration_type: NotRequired[enums.ProrationType]
 
     class UpdateItemsToUpdateParams(TypedDict):
         item_price_id: Required[str]
@@ -205,6 +212,7 @@ class Ramp:
         charge_once: NotRequired[bool]
         charge_on_option: NotRequired[enums.ChargeOnOption]
         description: NotRequired[str]
+        proration_type: NotRequired[enums.ProrationType]
 
     class UpdateItemTierParams(TypedDict):
         item_price_id: NotRequired[str]
@@ -231,6 +239,7 @@ class Ramp:
         period_unit: NotRequired[enums.PeriodUnit]
         included_in_mrr: NotRequired[bool]
         item_price_id: NotRequired[str]
+        description: NotRequired[str]
 
     class UpdateContractTermParams(TypedDict):
         action_at_term_end: NotRequired["Ramp.ContractTermActionAtTermEnd"]

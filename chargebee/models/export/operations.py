@@ -316,6 +316,18 @@ class Export:
         period: NotRequired[Filters.NumberFilter]
         channel: NotRequired[Filters.EnumFilter]
 
+    class FeaturesFeatureParams(TypedDict):
+        name: NotRequired[Filters.StringFilter]
+        id: NotRequired[Filters.StringFilter]
+        status: NotRequired[Filters.EnumFilter]
+        type: NotRequired[Filters.EnumFilter]
+        metered: NotRequired[Filters.BooleanFilter]
+
+    class EntitlementsEntitlementParams(TypedDict):
+        feature_id: NotRequired[Filters.StringFilter]
+        entity_type: NotRequired[Filters.EnumFilter]
+        entity_id: NotRequired[Filters.StringFilter]
+
     class AttachedItemsAttachedItemParams(TypedDict):
         id: NotRequired[Filters.StringFilter]
         item_id: NotRequired[Filters.StringFilter]
@@ -455,6 +467,12 @@ class Export:
         currency_code: NotRequired[Filters.StringFilter]
         business_entity_id: NotRequired[Filters.StringFilter]
         include_site_level_resources: NotRequired[Filters.BooleanFilter]
+
+    class FeaturesParams(TypedDict):
+        feature: NotRequired["Export.FeaturesFeatureParams"]
+
+    class EntitlementsParams(TypedDict):
+        entitlement: NotRequired["Export.EntitlementsEntitlementParams"]
 
     class AttachedItemsParams(TypedDict):
         attached_item: NotRequired["Export.AttachedItemsAttachedItemParams"]
@@ -787,6 +805,48 @@ class Export:
             options,
             resource="export",
             operation="itemPrices",
+        )
+
+    def features(self, params: FeaturesParams = None, headers=None) -> FeaturesResponse:
+        jsonKeys = {}
+        options = {
+            "isIdempotent": True,
+        }
+        return request.send(
+            "post",
+            request.uri_path("exports", "features"),
+            self.env,
+            cast(Dict[Any, Any], params),
+            headers,
+            FeaturesResponse,
+            None,
+            False,
+            jsonKeys,
+            options,
+            resource="export",
+            operation="features",
+        )
+
+    def entitlements(
+        self, params: EntitlementsParams = None, headers=None
+    ) -> EntitlementsResponse:
+        jsonKeys = {}
+        options = {
+            "isIdempotent": True,
+        }
+        return request.send(
+            "post",
+            request.uri_path("exports", "entitlements"),
+            self.env,
+            cast(Dict[Any, Any], params),
+            headers,
+            EntitlementsResponse,
+            None,
+            False,
+            jsonKeys,
+            options,
+            resource="export",
+            operation="entitlements",
         )
 
     def attached_items(

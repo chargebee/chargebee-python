@@ -22,6 +22,17 @@ class ItemConstraintCriteriaResponse(Model):
 
 
 @dataclass
+class AccountingDetailResponse(Model):
+    raw_data: Dict[Any, Any] = None
+    sku: str = None
+    accounting_code: str = None
+    accounting_category1: str = None
+    accounting_category2: str = None
+    accounting_category3: str = None
+    accounting_category4: str = None
+
+
+@dataclass
 class CouponConstraintResponse(Model):
     raw_data: Dict[Any, Any] = None
     entity_type: str = None
@@ -61,6 +72,7 @@ class CouponResponse(Model):
     addon_ids: List[str] = None
     item_constraints: List[ItemConstraintResponse] = None
     item_constraint_criteria: List[ItemConstraintCriteriaResponse] = None
+    accounting_detail: AccountingDetailResponse = None
     redemptions: int = None
     invoice_notes: str = None
     meta_data: Dict[Any, Any] = None

@@ -8,6 +8,13 @@ from enum import Enum
 class DraftRequest:
     env: environment.Environment
 
+    class Type(Enum):
+        CHARGEBEE_API = "chargebee_api"
+        TOOL = "tool"
+
+        def __str__(self):
+            return self.value
+
     class Status(Enum):
         OPEN = "open"
         EXECUTED = "executed"
@@ -39,6 +46,5 @@ class DraftRequest:
         created_at: Required[int]
         result: NotRequired[Dict[Any, Any]]
         error_detail: NotRequired[Dict[Any, Any]]
-        revision_version: NotRequired[int]
 
     pass

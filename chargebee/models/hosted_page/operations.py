@@ -10,6 +10,15 @@ from chargebee.models import enums, contract_term
 class HostedPage:
     env: environment.Environment
 
+    class AllowedBillingFrequencyPeriodUnit(Enum):
+        DAY = "day"
+        WEEK = "week"
+        MONTH = "month"
+        YEAR = "year"
+
+        def __str__(self):
+            return self.value
+
     class Type(Enum):
         CHECKOUT_NEW = "checkout_new"
         CHECKOUT_EXISTING = "checkout_existing"
@@ -390,7 +399,7 @@ class HostedPage:
 
     class CheckoutNewForItemsAllowedBillingFrequencyParams(TypedDict):
         period: NotRequired[int]
-        period_unit: NotRequired[enums.PeriodUnit]
+        period_unit: NotRequired["HostedPage.AllowedBillingFrequencyPeriodUnit"]
 
     class CheckoutNewForItemsBillingAddressParams(TypedDict):
         first_name: NotRequired[str]
@@ -544,7 +553,7 @@ class HostedPage:
 
     class CheckoutExistingForItemsAllowedBillingFrequencyParams(TypedDict):
         period: NotRequired[int]
-        period_unit: NotRequired[enums.PeriodUnit]
+        period_unit: NotRequired["HostedPage.AllowedBillingFrequencyPeriodUnit"]
 
     class CheckoutExistingForItemsContractTermParams(TypedDict):
         action_at_term_end: NotRequired["contract_term.ContractTerm.ActionAtTermEnd"]
@@ -623,7 +632,7 @@ class HostedPage:
 
     class CheckoutGiftForItemsAllowedBillingFrequencyParams(TypedDict):
         period: NotRequired[int]
-        period_unit: NotRequired[enums.PeriodUnit]
+        period_unit: NotRequired["HostedPage.AllowedBillingFrequencyPeriodUnit"]
 
     class ClaimGiftGiftParams(TypedDict):
         id: Required[str]
@@ -706,6 +715,7 @@ class HostedPage:
         redirect_url: NotRequired[str]
         cancel_url: NotRequired[str]
         pass_thru_content: NotRequired[str]
+        allow_offline_payment_methods: NotRequired[bool]
         billing_address: NotRequired[
             "HostedPage.CheckoutOneTimeForItemsBillingAddressParams"
         ]

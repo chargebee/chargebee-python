@@ -28,7 +28,6 @@ class ExecutionResponse(Model):
     created_at: int = None
     result: Dict[Any, Any] = None
     error_detail: Dict[Any, Any] = None
-    revision_version: int = None
 
 
 @dataclass
@@ -37,14 +36,14 @@ class DraftRequestResponse(Model):
     id: str = None
     path_param: str = None
     request_uri: str = None
-    operation_id: str = None
+    reference_id: str = None
+    type: str = None
     status: str = None
     executed_at: int = None
     created_at: int = None
-    resource_version: int = None
     updated_at: int = None
     current_revision: DraftRevisionResponse = None
     validations: List[ValidationResponse] = None
+    executions: List[ExecutionResponse] = None
     has_comments: bool = None
     has_citations: bool = None
-    executions: List[ExecutionResponse] = None

@@ -1,4 +1,5 @@
 from chargebee.models.enums import (
+    AccessMode,
     AccountHolderType,
     AccountReceivablesHandling,
     AccountType,
@@ -53,6 +54,7 @@ from chargebee.models.enums import (
     NotifyReferralSystem,
     OfflinePaymentMethod,
     OnEvent,
+    Operand,
     Operation,
     OperationType,
     PauseOption,
@@ -62,6 +64,7 @@ from chargebee.models.enums import (
     PaymentMethodType,
     PaymentVoucherType,
     PeriodUnit,
+    PreferenceGroup,
     PriceType,
     PricingModel,
     PricingType,
@@ -73,6 +76,7 @@ from chargebee.models.enums import (
     ReportBy,
     ResumeOption,
     RetryEngine,
+    RetryType,
     Role,
     ScheduleType,
     Source,
@@ -92,6 +96,7 @@ from chargebee.models.enums import (
     VoucherType,
     WindowSize,
     ChargeOn,
+    AllowedOperator,
     EnabledEvents,
 )
 
@@ -104,6 +109,10 @@ from chargebee.models.advance_invoice_schedule.operations import AdvanceInvoiceS
 from chargebee.models.alert.operations import Alert
 
 from chargebee.models.alert_status.operations import AlertStatus
+
+from chargebee.models.allowed_value.operations import AllowedValue
+
+from chargebee.models.applicability.operations import Applicability
 
 from chargebee.models.applied_rule.operations import AppliedRule
 
@@ -171,7 +180,15 @@ from chargebee.models.credit_note.operations import CreditNote
 
 from chargebee.models.credit_note_estimate.operations import CreditNoteEstimate
 
+from chargebee.models.credit_rate.operations import CreditRate
+
+from chargebee.models.credit_rate_override.operations import CreditRateOverride
+
 from chargebee.models.credit_unit.operations import CreditUnit
+
+from chargebee.models.criteria_schema.operations import CriteriaSchema
+
+from chargebee.models.criteria_value_schema.operations import CriteriaValueSchema
 
 from chargebee.models.currency.operations import Currency
 
@@ -190,8 +207,6 @@ from chargebee.models.discount.operations import Discount
 from chargebee.models.dispute.operations import Dispute
 
 from chargebee.models.download.operations import Download
-
-from chargebee.models.draft_estimate.operations import DraftEstimate
 
 from chargebee.models.draft_request.operations import DraftRequest
 
@@ -256,6 +271,8 @@ from chargebee.models.in_app_subscription.operations import InAppSubscription
 from chargebee.models.invoice.operations import Invoice
 
 from chargebee.models.invoice_estimate.operations import InvoiceEstimate
+
+from chargebee.models.invoice_retry_context.operations import InvoiceRetryContext
 
 from chargebee.models.item.operations import Item
 
@@ -335,6 +352,10 @@ from chargebee.models.plan.operations import Plan
 
 from chargebee.models.portal_session.operations import PortalSession
 
+from chargebee.models.preference.operations import Preference
+
+from chargebee.models.preference_definition.operations import PreferenceDefinition
+
 from chargebee.models.preference_variant.operations import PreferenceVariant
 
 from chargebee.models.price_ramp.operations import PriceRamp
@@ -381,6 +402,8 @@ from chargebee.models.site_migration_detail.operations import SiteMigrationDetai
 
 from chargebee.models.subscription.operations import Subscription
 
+from chargebee.models.subscription_credit_rate.operations import SubscriptionCreditRate
+
 from chargebee.models.subscription_entitlement.operations import SubscriptionEntitlement
 
 from chargebee.models.subscription_entitlements_created_detail.operations import (
@@ -416,6 +439,8 @@ from chargebee.models.usage_event.operations import UsageEvent
 from chargebee.models.usage_file.operations import UsageFile
 
 from chargebee.models.usage_summary.operations import UsageSummary
+
+from chargebee.models.value_schema.operations import ValueSchema
 
 from chargebee.models.vaulted_payment_method.operations import VaultedPaymentMethod
 

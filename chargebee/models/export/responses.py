@@ -113,6 +113,18 @@ class ItemPricesResponse(Response):
 
 
 @dataclass
+class FeaturesResponse(Response):
+    is_idempotency_replayed: bool
+    export: ExportResponse
+
+
+@dataclass
+class EntitlementsResponse(Response):
+    is_idempotency_replayed: bool
+    export: ExportResponse
+
+
+@dataclass
 class AttachedItemsResponse(Response):
     is_idempotency_replayed: bool
     export: ExportResponse

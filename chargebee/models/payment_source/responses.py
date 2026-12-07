@@ -121,7 +121,7 @@ class MandateResponse(Model):
 class NetworkTransactionReferenceResponse(Model):
     raw_data: Dict[Any, Any] = None
     original_network_transaction_id: str = None
-    transaction_link_id: str = None
+    original_mastercard_transaction_link_id: str = None
 
 
 @dataclass
@@ -153,7 +153,6 @@ class PaymentSourceResponse(Model):
     network_transaction_reference: NetworkTransactionReferenceResponse = None
     deleted: bool = None
     business_entity_id: str = None
-    brand_id: str = None
 
 
 @dataclass

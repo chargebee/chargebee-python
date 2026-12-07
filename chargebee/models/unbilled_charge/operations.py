@@ -71,6 +71,8 @@ class UnbilledCharge:
         unit_price_in_decimal: NotRequired[str]
         date_from: NotRequired[int]
         date_to: NotRequired[int]
+        description: NotRequired[str]
+        entity_description: NotRequired[str]
 
     class CreateItemTierParams(TypedDict):
         item_price_id: NotRequired[str]
@@ -84,6 +86,7 @@ class UnbilledCharge:
         package_size: NotRequired[int]
 
     class CreateChargeParams(TypedDict):
+        entity_description: NotRequired[str]
         amount: NotRequired[int]
         amount_in_decimal: NotRequired[str]
         description: NotRequired[str]

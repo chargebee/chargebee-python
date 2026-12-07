@@ -1,0 +1,26 @@
+from dataclasses import dataclass
+from chargebee.model import Model
+from typing import Dict, List, Any
+
+
+@dataclass
+class CreditRateOverrideResponse(Model):
+    raw_data: Dict[Any, Any] = None
+    id: str = None
+    metered_feature_id: str = None
+    credit_unit_id: str = None
+    unit: str = None
+    conversion_model: str = None
+    package_size: float = None
+    credit_cost: float = None
+    effective_from: int = None
+    version: int = None
+    resource_version: int = None
+    updated_at: int = None
+    note: str = None
+    created_by: str = None
+    created_at: int = None
+    updated_by: str = None
+    deleted: bool = None
+    subscription_id: str = None
+    credit_rate_version: int = None

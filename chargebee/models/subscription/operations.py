@@ -1086,6 +1086,7 @@ class Subscription:
         included_in_mrr: NotRequired[bool]
         item_price_id: NotRequired[str]
         quantity: NotRequired[int]
+        description: NotRequired[str]
 
     class ImportForItemsChargedItemParams(TypedDict):
         item_price_id: NotRequired[str]
