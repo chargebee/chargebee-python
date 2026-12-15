@@ -716,6 +716,7 @@ class HostedPage:
         cancel_url: NotRequired[str]
         pass_thru_content: NotRequired[str]
         allow_offline_payment_methods: NotRequired[bool]
+        checkout_controls: NotRequired[Dict[Any, Any]]
         billing_address: NotRequired[
             "HostedPage.CheckoutOneTimeForItemsBillingAddressParams"
         ]
@@ -750,6 +751,7 @@ class HostedPage:
         allowed_billing_frequencies: NotRequired[
             List["HostedPage.CheckoutNewForItemsAllowedBillingFrequencyParams"]
         ]
+        checkout_controls: NotRequired[Dict[Any, Any]]
         allow_offline_payment_methods: NotRequired[bool]
         billing_address: NotRequired[
             "HostedPage.CheckoutNewForItemsBillingAddressParams"
@@ -827,6 +829,7 @@ class HostedPage:
         allowed_billing_frequencies: NotRequired[
             List["HostedPage.CheckoutExistingForItemsAllowedBillingFrequencyParams"]
         ]
+        checkout_controls: NotRequired[Dict[Any, Any]]
         allow_offline_payment_methods: NotRequired[bool]
         contract_term: NotRequired[
             "HostedPage.CheckoutExistingForItemsContractTermParams"
@@ -981,7 +984,9 @@ class HostedPage:
     def checkout_one_time_for_items(
         self, params: CheckoutOneTimeForItemsParams, headers=None
     ) -> CheckoutOneTimeForItemsResponse:
-        jsonKeys = {}
+        jsonKeys = {
+            "checkout_controls": 0,
+        }
         options = {
             "isIdempotent": True,
         }
@@ -1003,7 +1008,9 @@ class HostedPage:
     def checkout_new_for_items(
         self, params: CheckoutNewForItemsParams, headers=None
     ) -> CheckoutNewForItemsResponse:
-        jsonKeys = {}
+        jsonKeys = {
+            "checkout_controls": 0,
+        }
         options = {
             "isIdempotent": True,
         }
@@ -1047,7 +1054,9 @@ class HostedPage:
     def checkout_existing_for_items(
         self, params: CheckoutExistingForItemsParams, headers=None
     ) -> CheckoutExistingForItemsResponse:
-        jsonKeys = {}
+        jsonKeys = {
+            "checkout_controls": 0,
+        }
         options = {
             "isIdempotent": True,
         }

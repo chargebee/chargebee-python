@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from chargebee.model import Model
 from typing import Dict, List, Any
+from chargebee.response import Response
 
 
 @dataclass
@@ -21,3 +22,15 @@ class LedgerEntryResponse(Model):
     grant_block_id: str = None
     created_at: int = None
     modified_at: int = None
+    sequence_number: int = None
+
+
+@dataclass
+class ListLedgerEntriesLedgerEntryResponse:
+    ledger_entry: LedgerEntryResponse
+
+
+@dataclass
+class ListLedgerEntriesResponse(Response):
+    list: List[ListLedgerEntriesLedgerEntryResponse]
+    next_offset: str = None

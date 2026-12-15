@@ -23,6 +23,95 @@ class SubscriptionCreditRate:
         def __str__(self):
             return self.value
 
+    class ChangeOption(Enum):
+        GRANDFATHERED = "grandfathered"
+        END_OF_TERM = "end_of_term"
+        IMMEDIATELY = "immediately"
+
+        def __str__(self):
+            return self.value
+
+    class VersionStatus(Enum):
+        SCHEDULED = "scheduled"
+        CURRENT = "current"
+        SUPERSEDED = "superseded"
+
+        def __str__(self):
+            return self.value
+
+    class ScheduledCreditRateStatus(Enum):
+        ACTIVE = "active"
+        ARCHIVED = "archived"
+
+        def __str__(self):
+            return self.value
+
+    class ScheduledCreditRateConversionModel(Enum):
+        UNIT = "unit"
+        PACKAGE = "package"
+
+        def __str__(self):
+            return self.value
+
+    class ScheduledCreditRateChangeOption(Enum):
+        GRANDFATHERED = "grandfathered"
+        END_OF_TERM = "end_of_term"
+        IMMEDIATELY = "immediately"
+
+        def __str__(self):
+            return self.value
+
+    class ScheduledOverrideConversionModel(Enum):
+        UNIT = "unit"
+        PACKAGE = "package"
+
+        def __str__(self):
+            return self.value
+
+    class ScheduledCreditRate(TypedDict):
+        id: Required[str]
+        metered_feature_id: Required[str]
+        credit_unit_id: Required[str]
+        unit: NotRequired[str]
+        status: NotRequired["SubscriptionCreditRate.ScheduledCreditRateStatus"]
+        conversion_model: NotRequired[
+            "SubscriptionCreditRate.ScheduledCreditRateConversionModel"
+        ]
+        package_size: NotRequired[float]
+        credit_cost: NotRequired[float]
+        change_option: NotRequired[
+            "SubscriptionCreditRate.ScheduledCreditRateChangeOption"
+        ]
+        effective_from: NotRequired[int]
+        effective_to: NotRequired[int]
+        version: NotRequired[int]
+        updated_at: NotRequired[int]
+        note: NotRequired[str]
+        created_by: NotRequired[str]
+        created_at: NotRequired[int]
+        updated_by: NotRequired[str]
+
+    class ScheduledOverride(TypedDict):
+        id: Required[str]
+        metered_feature_id: Required[str]
+        credit_unit_id: Required[str]
+        unit: NotRequired[str]
+        conversion_model: NotRequired[
+            "SubscriptionCreditRate.ScheduledOverrideConversionModel"
+        ]
+        package_size: NotRequired[float]
+        credit_cost: NotRequired[float]
+        effective_from: NotRequired[int]
+        version: NotRequired[int]
+        updated_at: NotRequired[int]
+        note: NotRequired[str]
+        created_by: NotRequired[str]
+        created_at: NotRequired[int]
+        updated_by: NotRequired[str]
+        deleted: NotRequired[bool]
+        subscription_id: Required[str]
+        credit_rate_version: NotRequired[int]
+
     class ListSubscriptionCreditRatesForSubscriptionParams(TypedDict):
         limit: NotRequired[int]
         offset: NotRequired[str]

@@ -30,6 +30,55 @@ class CreditRate:
         def __str__(self):
             return self.value
 
+    class VersionStatus(Enum):
+        SCHEDULED = "scheduled"
+        CURRENT = "current"
+        SUPERSEDED = "superseded"
+
+        def __str__(self):
+            return self.value
+
+    class ScheduledCreditRateStatus(Enum):
+        ACTIVE = "active"
+        ARCHIVED = "archived"
+
+        def __str__(self):
+            return self.value
+
+    class ScheduledCreditRateConversionModel(Enum):
+        UNIT = "unit"
+        PACKAGE = "package"
+
+        def __str__(self):
+            return self.value
+
+    class ScheduledCreditRateChangeOption(Enum):
+        GRANDFATHERED = "grandfathered"
+        END_OF_TERM = "end_of_term"
+        IMMEDIATELY = "immediately"
+
+        def __str__(self):
+            return self.value
+
+    class ScheduledCreditRate(TypedDict):
+        id: Required[str]
+        metered_feature_id: Required[str]
+        credit_unit_id: Required[str]
+        unit: NotRequired[str]
+        status: NotRequired["CreditRate.ScheduledCreditRateStatus"]
+        conversion_model: NotRequired["CreditRate.ScheduledCreditRateConversionModel"]
+        package_size: NotRequired[float]
+        credit_cost: NotRequired[float]
+        change_option: NotRequired["CreditRate.ScheduledCreditRateChangeOption"]
+        effective_from: NotRequired[int]
+        effective_to: NotRequired[int]
+        version: NotRequired[int]
+        updated_at: NotRequired[int]
+        note: NotRequired[str]
+        created_by: NotRequired[str]
+        created_at: NotRequired[int]
+        updated_by: NotRequired[str]
+
     class CreateCreditRateParams(TypedDict):
         credit_unit_id: Required[str]
         conversion_model: Required["CreditRate.ConversionModel"]
@@ -39,24 +88,14 @@ class CreditRate:
 
     class UpdateCreditRateParams(TypedDict):
         change_option: Required["CreditRate.ChangeOption"]
+        effective_from: NotRequired[int]
         conversion_model: NotRequired["CreditRate.ConversionModel"]
         package_size: NotRequired[float]
         credit_cost: NotRequired[float]
         note: NotRequired[str]
 
-    class SetCreditRateOverrideParams(TypedDict):
-        subscription_id: Required[str]
-        conversion_model: Required["CreditRate.ConversionModel"]
-        package_size: NotRequired[float]
-        credit_cost: Required[float]
-        note: NotRequired[str]
-
-    class RetrieveCreditRateOverrideParams(TypedDict):
-        subscription_id: Required[str]
-
-    class RemoveCreditRateOverrideParams(TypedDict):
-        subscription_id: Required[str]
-        note: NotRequired[str]
+    class CancelScheduledCreditRateChangeParams(TypedDict):
+        version: Required[int]
 
     class ListCreditRateVersionsForMeteredFeatureParams(TypedDict):
         limit: NotRequired[int]
@@ -124,68 +163,28 @@ class CreditRate:
             operation="retrieveCreditRate",
         )
 
-    def set_credit_rate_override(
-        self, id, params: SetCreditRateOverrideParams, headers=None
-    ) -> SetCreditRateOverrideResponse:
+    def cancel_scheduled_credit_rate_change(
+        self, id, params: CancelScheduledCreditRateChangeParams, headers=None
+    ) -> CancelScheduledCreditRateChangeResponse:
         jsonKeys = {}
         options = {
             "isIdempotent": True,
         }
         return request.send(
             "post",
-            request.uri_path("metered_features", id, "set_credit_rate_override"),
+            request.uri_path(
+                "metered_features", id, "cancel_scheduled_credit_rate_change"
+            ),
             self.env,
             cast(Dict[Any, Any], params),
             headers,
-            SetCreditRateOverrideResponse,
+            CancelScheduledCreditRateChangeResponse,
             None,
             False,
             jsonKeys,
             options,
             resource="creditRate",
-            operation="setCreditRateOverride",
-        )
-
-    def retrieve_credit_rate_override(
-        self, id, params: RetrieveCreditRateOverrideParams, headers=None
-    ) -> RetrieveCreditRateOverrideResponse:
-        jsonKeys = {}
-        options = {}
-        return request.send(
-            "get",
-            request.uri_path("metered_features", id, "credit_rate_override"),
-            self.env,
-            cast(Dict[Any, Any], params),
-            headers,
-            RetrieveCreditRateOverrideResponse,
-            None,
-            False,
-            jsonKeys,
-            options,
-            resource="creditRate",
-            operation="retrieveCreditRateOverride",
-        )
-
-    def remove_credit_rate_override(
-        self, id, params: RemoveCreditRateOverrideParams, headers=None
-    ) -> RemoveCreditRateOverrideResponse:
-        jsonKeys = {}
-        options = {
-            "isIdempotent": True,
-        }
-        return request.send(
-            "post",
-            request.uri_path("metered_features", id, "remove_credit_rate_override"),
-            self.env,
-            cast(Dict[Any, Any], params),
-            headers,
-            RemoveCreditRateOverrideResponse,
-            None,
-            False,
-            jsonKeys,
-            options,
-            resource="creditRate",
-            operation="removeCreditRateOverride",
+            operation="cancelScheduledCreditRateChange",
         )
 
     def list_credit_rate_versions_for_metered_feature(

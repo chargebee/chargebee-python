@@ -18,3 +18,6 @@ class CpqQuoteSignatureResponse(Model):
     provider_document_id: str = None
     created_at: int = None
     modified_at: int = None
+    quote_id: str = None
+    quote_version: int = None
+    customer_id: str = None

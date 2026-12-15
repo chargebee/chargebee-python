@@ -51,6 +51,7 @@ class PaymentIntentMetadataResponse(Model):
 @dataclass
 class PaymentIntentResponse(Model):
     raw_data: Dict[Any, Any] = None
+    brand_id: str = None
     id: str = None
     status: str = None
     currency_code: str = None
@@ -72,7 +73,6 @@ class PaymentIntentResponse(Model):
     payment_attempts: List[PaymentAttemptResponse] = None
     payment_intent_metadata: PaymentIntentMetadataResponse = None
     business_entity_id: str = None
-    brand_id: str = None
 
 
 @dataclass

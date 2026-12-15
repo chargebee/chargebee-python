@@ -292,6 +292,8 @@ from chargebee.models.metadata.operations import Metadata
 
 from chargebee.models.meter.operations import Meter
 
+from chargebee.models.meter_configuration.operations import MeterConfiguration
+
 from chargebee.models.metered_feature.operations import MeteredFeature
 
 from chargebee.models.offer_event.operations import OfferEvent

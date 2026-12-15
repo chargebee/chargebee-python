@@ -206,6 +206,7 @@ class AddonResponse(Model):
 @dataclass
 class SubscriptionResponse(Model):
     raw_data: Dict[Any, Any] = None
+    brand_id: str = None
     id: str = None
     currency_code: str = None
     plan_id: str = None
@@ -285,7 +286,6 @@ class SubscriptionResponse(Model):
     discounts: List[DiscountResponse] = None
     business_entity_id: str = None
     decommissioned: bool = None
-    brand_id: str = None
 
 
 @dataclass

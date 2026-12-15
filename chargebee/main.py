@@ -134,6 +134,7 @@ class Chargebee:
         self.LedgerOperation = chargebee.LedgerOperation(self.env)
         self.Metadata = chargebee.Metadata(self.env)
         self.Meter = chargebee.Meter(self.env)
+        self.MeterConfiguration = chargebee.MeterConfiguration(self.env)
         self.MeteredFeature = chargebee.MeteredFeature(self.env)
         self.OfferEvent = chargebee.OfferEvent(self.env)
         self.OfferFulfillment = chargebee.OfferFulfillment(self.env)

@@ -315,6 +315,7 @@ class SiteDetailsAtCreationResponse(Model):
 @dataclass
 class InvoiceResponse(Model):
     raw_data: Dict[Any, Any] = None
+    brand_id: str = None
     id: str = None
     customer_id: str = None
     payment_owner: str = None
@@ -386,7 +387,6 @@ class InvoiceResponse(Model):
     vat_number_prefix: str = None
     channel: str = None
     business_entity_id: str = None
-    brand_id: str = None
     site_details_at_creation: SiteDetailsAtCreationResponse = None
 
 

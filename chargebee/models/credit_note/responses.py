@@ -225,6 +225,7 @@ class SiteDetailsAtCreationResponse(Model):
 @dataclass
 class CreditNoteResponse(Model):
     raw_data: Dict[Any, Any] = None
+    brand_id: str = None
     id: str = None
     customer_id: str = None
     subscription_id: str = None
@@ -271,7 +272,6 @@ class CreditNoteResponse(Model):
     create_reason_code: str = None
     vat_number_prefix: str = None
     business_entity_id: str = None
-    brand_id: str = None
     shipping_address: ShippingAddressResponse = None
     billing_address: BillingAddressResponse = None
     einvoice: EinvoiceResponse = None
