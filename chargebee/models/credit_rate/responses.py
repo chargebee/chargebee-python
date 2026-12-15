@@ -2,7 +2,28 @@ from dataclasses import dataclass
 from chargebee.model import Model
 from typing import Dict, List, Any
 from chargebee.response import Response
-from chargebee.models import credit_rate_override
+
+
+@dataclass
+class ScheduledCreditRateResponse(Model):
+    raw_data: Dict[Any, Any] = None
+    id: str = None
+    metered_feature_id: str = None
+    credit_unit_id: str = None
+    unit: str = None
+    status: str = None
+    conversion_model: str = None
+    package_size: float = None
+    credit_cost: float = None
+    change_option: str = None
+    effective_from: int = None
+    effective_to: int = None
+    version: int = None
+    updated_at: int = None
+    note: str = None
+    created_by: str = None
+    created_at: int = None
+    updated_by: str = None
 
 
 @dataclass
@@ -26,6 +47,8 @@ class CreditRateResponse(Model):
     created_by: str = None
     created_at: int = None
     updated_by: str = None
+    version_status: str = None
+    scheduled_credit_rate: ScheduledCreditRateResponse = None
 
 
 @dataclass
@@ -46,20 +69,9 @@ class RetrieveCreditRateResponse(Response):
 
 
 @dataclass
-class SetCreditRateOverrideResponse(Response):
+class CancelScheduledCreditRateChangeResponse(Response):
     is_idempotency_replayed: bool
-    credit_rate_override: "credit_rate_override.CreditRateOverrideResponse"
-
-
-@dataclass
-class RetrieveCreditRateOverrideResponse(Response):
-    credit_rate_override: "credit_rate_override.CreditRateOverrideResponse"
-
-
-@dataclass
-class RemoveCreditRateOverrideResponse(Response):
-    is_idempotency_replayed: bool
-    credit_rate_override: "credit_rate_override.CreditRateOverrideResponse"
+    credit_rate: CreditRateResponse
 
 
 @dataclass

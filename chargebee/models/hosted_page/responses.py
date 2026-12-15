@@ -8,6 +8,7 @@ from chargebee.models import contract_term
 @dataclass
 class HostedPageResponse(Model):
     raw_data: Dict[Any, Any] = None
+    brand_id: str = None
     id: str = None
     type: str = None
     url: str = None
@@ -23,7 +24,6 @@ class HostedPageResponse(Model):
     resource_version: int = None
     checkout_info: Dict[Any, Any] = None
     business_entity_id: str = None
-    brand_id: str = None
 
 
 @dataclass

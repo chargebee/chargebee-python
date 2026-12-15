@@ -24,6 +24,7 @@ class LedgerOperationResponse(Model):
     created_at: int = None
     modified_at: int = None
     metadata: Dict[Any, Any] = None
+    sequence_number: int = None
 
 
 @dataclass

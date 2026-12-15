@@ -131,6 +131,7 @@ class ChildAccountAccessResponse(Model):
 @dataclass
 class CustomerResponse(Model):
     raw_data: Dict[Any, Any] = None
+    brand_id: str = None
     id: str = None
     first_name: str = None
     last_name: str = None
@@ -197,7 +198,6 @@ class CustomerResponse(Model):
     vat_number_prefix: str = None
     entity_identifier_scheme: str = None
     entity_identifier_standard: str = None
-    brand_id: str = None
 
 
 @dataclass
