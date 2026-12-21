@@ -6,14 +6,23 @@ from chargebee.responses import Response
 from chargebee.telemetry.telemetry_executor import execute_async, execute_sync
 
 
-def lowercase_keys(data):
+def lowercase_keys(data, jsonKeys=None, level=0):
+    # Values of JSON params (meta_data, properties, ...) hold the caller's own
+    # keys, which are case-sensitive, so they are passed through unchanged.
+    if jsonKeys is None:
+        jsonKeys = {}
+
     if isinstance(data, dict):
-        return {
-            (k if k.startswith("cf_") else k.lower()): lowercase_keys(v)
-            for k, v in data.items()
-        }
+        result = {}
+        for k, v in data.items():
+            key = k if k.startswith("cf_") else k.lower()
+            if key in jsonKeys and jsonKeys[key] == level:
+                result[key] = v
+            else:
+                result[key] = lowercase_keys(v, jsonKeys, level + 1)
+        return result
     elif isinstance(data, list):
-        return [lowercase_keys(item) for item in data]
+        return [lowercase_keys(item, jsonKeys, level) for item in data]
     else:
         return data
 
@@ -74,7 +83,7 @@ def send(
     operation=None,
     telemetry_adapter=None,
 ):
-    params = lowercase_keys(params)
+    params = lowercase_keys(params, jsonKeys)
 
     if params is None:
         params = {}
