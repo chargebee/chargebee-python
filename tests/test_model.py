@@ -9,6 +9,76 @@ customer = {"customer": {"id": "customer-1", "first_name": "John", "last_name": 
 
 
 class ModelTest(unittest.TestCase):
+    def test_serialization_reflects_mutated_subscription(self):
+        from chargebee.models.subscription import SubscriptionResponse
+
+        source = {"id": "sub-1", "plan_id": "old-plan", "quantity": 2}
+        subscription = SubscriptionResponse.construct(source)
+        subscription.plan_id = "new-plan"
+        subscription.quantity = 0
+
+        self.assertEqual(
+            json.loads(str(subscription)),
+            {"id": "sub-1", "plan_id": "new-plan", "quantity": 0},
+        )
+        self.assertEqual(subscription.to_dict(), json.loads(str(subscription)))
+        self.assertEqual(source["plan_id"], "old-plan")
+        self.assertEqual(subscription.raw_data["quantity"], 2)
+
+    def test_serialization_reflects_mutated_nested_models(self):
+        from chargebee.models.subscription import SubscriptionResponse
+
+        source = {
+            "id": "sub-1",
+            "shipping_address": {"city": "Old City", "country": "US"},
+            "subscription_items": [
+                {"item_price_id": "price-1", "quantity": 1},
+            ],
+            "custom_field": {"source": "example"},
+        }
+        subscription = SubscriptionResponse.construct(source)
+        subscription.shipping_address.city = "New City"
+        subscription.subscription_items[0].quantity = 3
+
+        self.assertEqual(
+            json.loads(str(subscription)),
+            {
+                "id": "sub-1",
+                "shipping_address": {"city": "New City", "country": "US"},
+                "subscription_items": [
+                    {"item_price_id": "price-1", "quantity": 3},
+                ],
+                "custom_field": {"source": "example"},
+            },
+        )
+        self.assertEqual(source["shipping_address"]["city"], "Old City")
+        self.assertEqual(source["subscription_items"][0]["quantity"], 1)
+
+    def test_serialization_preserves_unhydrated_raw_data(self):
+        from chargebee.models.subscription import SubscriptionResponse
+
+        source = {"id": "sub-1", "plan_id": "old-plan"}
+        subscription = SubscriptionResponse(source)
+        self.assertEqual(json.loads(str(subscription)), source)
+
+    def test_serialization_preserves_fields_at_hydration_depth_limit(self):
+        from chargebee.models.subscription import SubscriptionResponse
+
+        source = {"id": "sub-1", "plan_id": "old-plan"}
+        subscription = SubscriptionResponse.construct(source, depth=10)
+        self.assertEqual(json.loads(str(subscription)), source)
+
+    def test_serialization_preserves_unchanged_fields_and_explicit_null(self):
+        from chargebee.models.subscription import SubscriptionResponse
+
+        source = {"id": "sub-1", "plan_id": "old-plan", "quantity": 1}
+        subscription = SubscriptionResponse.construct(source)
+        self.assertEqual(json.loads(str(subscription)), source)
+        subscription.plan_id = None
+        self.assertEqual(
+            subscription.to_dict(), {"id": "sub-1", "plan_id": None, "quantity": 1}
+        )
+
     @patch("httpx.Client")
     def test_sync_list(self, mock_client_class):
         mock_client, mock_response = make_mock_client(
