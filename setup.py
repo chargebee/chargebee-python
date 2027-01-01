@@ -24,6 +24,11 @@ setup(
     packages=find_packages(exclude=["tests"]),
     package_data={"chargebee": ["ssl/*.crt"]},
     python_requires=">=3.11",
+    classifiers=[
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.11",
+    ],
     install_requires=requires,
     test_suite="tests",
     long_description=description,
